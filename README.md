@@ -1,0 +1,59 @@
+# fuckAds
+
+[Hey-sayiwanna/Surge-Modules](https://github.com/Hey-sayiwanna/Surge-Modules) 的**小火箭（Shadowrocket）自动转换版**。
+
+上游 Surge 模块更新后，本仓库的 GitHub Action（每 6 小时）会自动重新转换并提交，小火箭端按订阅 URL 自动更新即可，无需手动操作。
+
+## 订阅地址
+
+在小火箭「配置 → 模块 → 右上角 ➕」粘贴以下 URL 下载：
+
+| 模块 | URL |
+|---|---|
+| 微博去广告与极致精简 | `https://raw.githubusercontent.com/cs50Mu/fuckAds/main/Shadowrocket/WeiboPure.srmodule` |
+| 京东去广告与界面极致精简 | `https://raw.githubusercontent.com/cs50Mu/fuckAds/main/Shadowrocket/JDPure.srmodule` |
+| 拼多多去广告与界面极致精简 | `https://raw.githubusercontent.com/cs50Mu/fuckAds/main/Shadowrocket/PDDPure.srmodule` |
+| 淘宝闪购去广告与界面精简 | `https://raw.githubusercontent.com/cs50Mu/fuckAds/main/Shadowrocket/TaobaoFlashPure.srmodule` |
+| 腾讯视频去广告（iPhone） | `https://raw.githubusercontent.com/cs50Mu/fuckAds/main/Shadowrocket/TencentVideoAdBlock.srmodule` |
+| 腾讯视频 HD 去广告（iPad） | `https://raw.githubusercontent.com/cs50Mu/fuckAds/main/Shadowrocket/TencentVideoHD-iPad.srmodule` |
+| 苹果直连 + 广告秒断 | `https://raw.githubusercontent.com/cs50Mu/fuckAds/main/Shadowrocket/AppleDirect.srmodule` |
+
+> 国内网络若 `raw.githubusercontent.com` 拉不动，可把域名换成镜像 `cdn.jsdelivr.net/gh/cs50Mu/fuckAds@main/...`（有几小时缓存延迟）。
+
+## 使用前提
+
+1. 小火箭 **HTTPS 解密**已开启，CA 证书已安装并在「设置 → 通用 → 关于本机 → 证书信任设置」中**完全信任**（脚本/Map Local 依赖 MITM）
+2. 「全局路由」设为**「配置」**
+3. iOS「设置 → 通用 → 后台 App 刷新」对小火箭开启（模块自动更新的前提）
+4. 首次启用微博/京东/腾讯视频/淘宝闪购模块时，**卸载并重装对应 App**（清除本地缓存的广告资源，上游作者要求）
+5. **非必要不更新上述 App**，接口变了脚本会失效，等上游适配
+
+## 转换说明
+
+小火箭模块格式与 Surge 同源，`REJECT-NO-DROP`、`pre-matching`、`extended-matching`、`[Map Local]`、`binary-body-mode`、`engine=`、`#!arguments` 参数均原生支持。`convert.py` 仅做三处适配：
+
+| 原 Surge 写法 | 小火箭写法 | 原因 |
+|---|---|---|
+| `DEST-PORT` | `DST-PORT` | 小火箭逻辑规则子类型名为 `DST-PORT` |
+| `{{arg}}` | `{{{arg}}}` | 小火箭 `#!arguments` 参数替换用三花括号（上游腾讯视频 iPhone 模块混用了 Loon 风格双花括号） |
+| `#!category=Surge去广告` | `#!category=小火箭去广告` | 标识 |
+
+参数（模块 → 编辑参数）与上游一致，如微博的「默认进关注」「屏蔽投票微博」等 12 项开关。
+
+## 自动更新原理
+
+```
+Hey-sayiwanna/Surge-Modules 更新
+        │ (最多 6 小时)
+        ▼
+GitHub Action: checkout 上游 → convert.py 转换 → 有 diff 则 commit+push
+        │ (模块默认 1~7 天)
+        ▼
+小火箭按订阅 URL 拉取新版 .srmodule（需开启后台 App 刷新）
+```
+
+Action 由 `GITHUB_TOKEN` 推送，不会循环触发自身。手动触发：仓库 Actions 页 → Sync upstream modules → Run workflow。
+
+## 免责声明
+
+转换产物仅供个人学习研究，规则与脚本版权归原作者 [Hey-sayiwanna](https://github.com/Hey-sayiwanna/Surge-Modules) 所有，详见上游 README 的免责声明。
