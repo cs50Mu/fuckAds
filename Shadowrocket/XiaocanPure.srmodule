@@ -1,5 +1,5 @@
 #!name=Hey小蚕霸王餐！
-# 本文件由 CI 自动转换，勿手动编辑 | 源: Hey-sayiwanna/Surge-Modules @ 8da357107efb | 目标: Shadowrocket
+# 本文件由 CI 自动转换，勿手动编辑 | 源: Hey-sayiwanna/Surge-Modules @ 0da220eae15c | 目标: Shadowrocket
 #!desc=v3：支持小蚕霸王餐 3.23.5。主要功能：去除各类弹窗广告，修好每次打开都要重新登录，精简首页、会员页和我的页面。自定义：模块参数「去掉首页金刚区」。
 #!author=Hey-sayiwanna
 #!homepage=https://github.com/Hey-sayiwanna/Surge-Modules
