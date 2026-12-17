@@ -1,5 +1,5 @@
 #!name=Hey苹果直连！
-# 本文件由 CI 自动转换，勿手动编辑 | 源: Hey-sayiwanna/Surge-Modules @ baaab0260468 | 目标: Shadowrocket
+# 本文件由 CI 自动转换，勿手动编辑 | 源: Hey-sayiwanna/Surge-Modules @ 0be4f0cb0117 | 目标: Shadowrocket
 #!desc=v8：支持 iPadOS 17.4（只给 iPad 用）。主要功能：App Store、Apple Music、图书和云上贵州 iCloud 直连提速，拦掉苹果搜索广告。
 
 [Rule]
