@@ -1,5 +1,5 @@
 #!name=Hey京东！
-# 本文件由 CI 自动转换，勿手动编辑 | 源: Hey-sayiwanna/Surge-Modules @ 0be4f0cb0117 | 目标: Shadowrocket
+# 本文件由 CI 自动转换，勿手动编辑 | 源: Hey-sayiwanna/Surge-Modules @ 964ec7e83553 | 目标: Shadowrocket
 #!desc=v22：支持京东 16.2.0、京东外卖 16.1.83。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页、订单页、外卖页和我的页面。自定义：京东「我的 → 设置 → 去广告设置」（秒送页按钮和超级补贴的开关只在这里），或模块参数。
 #!author=Hey-sayiwanna
 #!category=小火箭去广告
