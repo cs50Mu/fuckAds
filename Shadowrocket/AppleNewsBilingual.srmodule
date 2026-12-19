@@ -1,5 +1,5 @@
 #!name=Hey News！
-# 本文件由 CI 自动转换，勿手动编辑 | 源: Hey-sayiwanna/Surge-Modules @ df938211c2fa | 目标: Shadowrocket
+# 本文件由 CI 自动转换，勿手动编辑 | 源: Hey-sayiwanna/Surge-Modules @ cfa175ac910e | 目标: Shadowrocket
 #!desc=v3：支持 Apple News（iOS / iPadOS / macOS，含普通新闻稿与 News+ 杂志）。主要功能：去除信息流与文章内动态广告，默认走微软翻译在原生排版内生成轻字重次级灰中英双语对照（保留超链接与首字下沉）。自定义：模块参数（可切换繁体中文）。
 #!author=Hey-sayiwanna
 #!homepage=https://github.com/Hey-sayiwanna/Surge-Modules
