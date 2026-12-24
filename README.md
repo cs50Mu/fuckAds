@@ -17,6 +17,12 @@
 | 腾讯视频去广告（iPhone） | `https://raw.githubusercontent.com/cs50Mu/fuckAds/main/Shadowrocket/TencentVideoAdBlock.srmodule` |
 | 腾讯视频 HD 去广告（iPad） | `https://raw.githubusercontent.com/cs50Mu/fuckAds/main/Shadowrocket/TencentVideoHD-iPad.srmodule` |
 | 苹果直连 + 广告秒断 | `https://raw.githubusercontent.com/cs50Mu/fuckAds/main/Shadowrocket/AppleDirect.srmodule` |
+| 高德地图去广告与精简 | `https://raw.githubusercontent.com/cs50Mu/fuckAds/main/Shadowrocket/AmapPure.srmodule` |
+| 闲鱼去广告 | `https://raw.githubusercontent.com/cs50Mu/fuckAds/main/Shadowrocket/XianyuPure.srmodule` |
+| 淘宝 Global 去广告 | `https://raw.githubusercontent.com/cs50Mu/fuckAds/main/Shadowrocket/TaobaoGlobal.srmodule` |
+| 小蚕霸王餐去广告 | `https://raw.githubusercontent.com/cs50Mu/fuckAds/main/Shadowrocket/XiaocanPure.srmodule` |
+| 公考雷达去广告 | `https://raw.githubusercontent.com/cs50Mu/fuckAds/main/Shadowrocket/GongkaoleidaPure.srmodule` |
+| Apple News 去广告 + 正文双语 | `https://raw.githubusercontent.com/cs50Mu/fuckAds/main/Shadowrocket/AppleNewsBilingual.srmodule` |
 
 > 国内网络若 `raw.githubusercontent.com` 拉不动，可把域名换成镜像 `cdn.jsdelivr.net/gh/cs50Mu/fuckAds@main/...`（有几小时缓存延迟）。
 
@@ -26,7 +32,8 @@
 2. 「全局路由」设为**「配置」**
 3. iOS「设置 → 通用 → 后台 App 刷新」对小火箭开启（模块自动更新的前提）
 4. 首次启用微博/京东/腾讯视频/淘宝闪购模块时，**卸载并重装对应 App**（清除本地缓存的广告资源，上游作者要求）
-5. **非必要不更新上述 App**，接口变了脚本会失效，等上游适配
+5. **非必要不更新上述 App**，接口变了脚本会失效，等上游适配（各模块标注了适配版本，如高德地图 17.06.0、闲鱼 7.29.60、淘宝 10.69.16、小蚕霸王餐 3.23.8、公考雷达 6.8.0）
+6. 淘宝 Global 需先在淘宝「我的淘宝 → 设置 → 国家与地区/语言/货币」把地区改为**「全球」**再启用
 
 ## 转换说明
 
