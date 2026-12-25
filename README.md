@@ -26,6 +26,14 @@
 
 > 国内网络若 `raw.githubusercontent.com` 拉不动，可把域名换成镜像 `cdn.jsdelivr.net/gh/cs50Mu/fuckAds@main/...`（有几小时缓存延迟）。
 
+## 自研模块（local/ 目录，手动维护）
+
+以下模块是自己开发的，不在上游转换链路内（CI 不会覆盖），有问题直接改这个仓库：
+
+| 模块 | URL | 说明 |
+|---|---|---|
+| 支付宝小程序去广告 | `https://raw.githubusercontent.com/cs50Mu/fuckAds/main/local/AlipayMiniAdBlock.srmodule` | 拦截小程序内广告联盟 SDK（穿山甲/优量汇/快手等）与支付宝广告下发网关 `adgw`。2026-12-25 抓包实测：广告链路 = `adgw.alipay.com` 下发 → 穿山甲素材 → 秒针曝光上报，三段全拦。纯域名拦截、零 MITM，不碰支付/风控链路 |
+
 ## 使用前提
 
 1. 小火箭 **HTTPS 解密**已开启，CA 证书已安装并在「设置 → 通用 → 关于本机 → 证书信任设置」中**完全信任**（脚本/Map Local 依赖 MITM）

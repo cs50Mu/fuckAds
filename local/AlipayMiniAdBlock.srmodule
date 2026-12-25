@@ -1,0 +1,89 @@
+#!name=支付宝小程序去广告
+#!desc=拦截支付宝小程序内的第三方广告联盟 SDK（穿山甲/优量汇/快手/TopOn/倍孜/1RTB 等）与支付宝营销/埋点接口。纯域名拦截，不需要 HTTPS 解密，不触碰支付与风控主链路。通用 SDK 层覆盖大部分小程序的开屏/插屏/信息流广告；单个小程序的私有广告域名见「第三段」用法。
+#!author=cs50Mu
+#!category=小火箭去广告
+#!version=1
+
+# ============================== 使用说明 ==============================
+# 1. 本模块【不需要】HTTPS 解密/证书——对支付类 App 务必保持不解密（风控可能检测异常证书）
+# 2. 拦截原理：广告 SDK 拿不到广告数据 → 走 onError 回调 → 小程序自动隐藏广告位（不留空白）
+# 3. 具体小程序还有广告？用小火箭日志抓包（数据→代理→启用日志记录），找到广告请求域名，
+#    按「第三段」格式追加；若广告混在正常 JSON 里才需要脚本+MITM（只解密该开发者的服务器域名，绝不解密 *.alipay.com）
+# 4. 某小程序功能异常时：注释掉可疑域名对应行即可，逐条独立，互不影响
+# =====================================================================
+
+[Rule]
+
+# ===== 一、支付宝官方营销/埋点/广告接口（社区多源验证 + 2026-12-25 抓包实测，不影响支付/转账/缴费）=====
+# 2026-12-25 实测：adgw 广告下发 → 穿山甲素材（第二段已拦）→ miaozhen 曝光监测，三段链路核心就是 adgw
+DOMAIN,adgw.alipay.com,REJECT-NO-DROP,pre-matching
+DOMAIN,dap.alipay.com,REJECT-NO-DROP,pre-matching
+DOMAIN,mdap.alipay.com,REJECT-NO-DROP,pre-matching
+DOMAIN,collect.alipay.com,REJECT-NO-DROP,pre-matching
+DOMAIN,ashort.alipay.com,REJECT-NO-DROP,pre-matching
+DOMAIN,kcart.alipay.com,REJECT-NO-DROP,pre-matching
+DOMAIN,ikcart.alipay.com,REJECT-NO-DROP,pre-matching
+DOMAIN,loggw.alipay.com,REJECT-NO-DROP,pre-matching
+DOMAIN,loggw-ex.alipay.com,REJECT-NO-DROP,pre-matching
+DOMAIN,loggw-extiny.alipay.com,REJECT-NO-DROP,pre-matching
+DOMAIN,loggw-external.alipay.com,REJECT-NO-DROP,pre-matching
+DOMAIN,loggw-exsdk.alipay.com,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,alipaylog.com,REJECT-NO-DROP,pre-matching
+DOMAIN,openmonitor.alipay.com,REJECT-NO-DROP,pre-matching
+DOMAIN,openmonitor.alipay-eco.com,REJECT-NO-DROP,pre-matching
+DOMAIN,datagw-edge.alipay.com,REJECT-NO-DROP,pre-matching
+
+# ⚠️ 以下【故意不拦】，社区有误伤/风险报告，如需自担风险自行加：
+# DOMAIN,loggw.alipay.com.cn   # 有「电费无法提交」报告
+# DOMAIN,ynuf.alipay.com       # 阿里风控/设备指纹，拦截可能触发账号风控
+# mmstat.com 系域名             # 有淘宝登录、优酷播放异常报告
+# DOMAIN,mdn.alipayobjects.com # 小程序通用静态资源 CDN，拦截会大面积破图（AWAvenue issue 里此条误伤面大）
+# DOMAIN,mobilegw.alipay.com   # 支付主网关，绝对不动
+
+# ===== 二、第三方广告联盟 SDK（小程序内嵌开屏/插屏/信息流广告的主要来源）=====
+# 穿山甲 / 巨量引擎 GroMore（2026-12-25 实测命中 13 次素材下载，lf*/sf-be-pack-sign 子域）
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT-NO-DROP,pre-matching
+# 秒针广告监测（2026-12-25 实测：广告曝光上报 g.cn.miaozhen.com，纯监测无业务，拦了省流量）
+DOMAIN-SUFFIX,miaozhen.com,REJECT-NO-DROP,pre-matching
+# 腾讯优量汇 / 广点通
+DOMAIN,sdk.e.qq.com,REJECT-NO-DROP,pre-matching
+DOMAIN,v2mi.gdt.qq.com,REJECT-NO-DROP,pre-matching
+DOMAIN,qzs.gdtimg.com,REJECT-NO-DROP,pre-matching
+# 快手联盟
+DOMAIN,p66-ad.adkwai.com,REJECT-NO-DROP,pre-matching
+# TopOn（anythink）
+DOMAIN-SUFFIX,anythinktech.com,REJECT-NO-DROP,pre-matching
+# 倍孜 BeiZi
+DOMAIN-SUFFIX,beizi.biz,REJECT-NO-DROP,pre-matching
+# 1RTB
+DOMAIN-SUFFIX,1rtb.net,REJECT-NO-DROP,pre-matching
+# 其他广告平台（AWAvenue 支付宝小程序 issue 实测）
+DOMAIN-SUFFIX,yfanads.com,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,birdgesdk.com,REJECT-NO-DROP,pre-matching
+DOMAIN,adimage.bwton.com,REJECT-NO-DROP,pre-matching
+DOMAIN,df.tanx.com,REJECT-NO-DROP,pre-matching
+DOMAIN,da.mmarket.com,REJECT-NO-DROP,pre-matching
+DOMAIN,dsp-x.jd.com,REJECT-NO-DROP,pre-matching
+DOMAIN,sdk.zhangyuyidong.cn,REJECT-NO-DROP,pre-matching
+DOMAIN,res1.hubcloud.com.cn,REJECT-NO-DROP,pre-matching
+DOMAIN,sdktmp.hubcloud.com.cn,REJECT-NO-DROP,pre-matching
+
+# ===== 三、具体小程序的私有广告域（抓包后追加到这里）=====
+# 示例：趣智校园小程序（AWAvenue issue #193 实测）
+DOMAIN,ad.shunchangzhixing.com,REJECT-NO-DROP,pre-matching
+DOMAIN,report.shunchangzhixing.com,REJECT-NO-DROP,pre-matching
+# 示例：星驿付小程序广告 SDK（广告下发 + 埋点）
+DOMAIN,mktcldxylmyxrhgw.postar.cn,REJECT-NO-DROP,pre-matching
+DOMAIN,talogshushu.postar.cn,REJECT-NO-DROP,pre-matching
+# 示例：fs-alipay-ad-component 广告组件
+DOMAIN,advertising.adcomeon.com,REJECT-NO-DROP,pre-matching
+
+# ===== 四、实测确认的业务域名（留档防误拦，勿删勿改）=====
+# 2026-12-25 抓包实测，以下均为业务/服务流量，严禁拦截：
+# metadata.nblinks.cn / api.nblinks.cn  —— 目标小程序自己的后端（业务+配置）
+# mgw / mobilegw / edgegw / datagw-edge / mdap.alipay.com —— 支付宝主网关/埋点（埋点已在一段拦，主网关勿动）
+# guide-acs.m.taobao.com/gw/mtop.common.gettimestamp —— 无害时间戳接口
+# 裸 IP 直连（115.223.42.168 等）—— 用途不明，盲拦误伤面大
+
+# （无 [MITM] 段是刻意的：本模块纯域名拦截，支付类 App 不解密）
