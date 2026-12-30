@@ -1,5 +1,5 @@
 #!name=Hey小蚕霸王餐！
-# 本文件由 CI 自动转换，勿手动编辑 | 源: Hey-sayiwanna/Surge-Modules @ 29c6c7ca1b7f | 目标: Shadowrocket
+# 本文件由 CI 自动转换，勿手动编辑 | 源: Hey-sayiwanna/Surge-Modules @ 3a2db22e08e5 | 目标: Shadowrocket
 #!desc=v17：支持小蚕霸王餐 3.23.8。修复：收窄拦截范围，避免影响地铁乘车码等其他 App，补上 QuanX 漏拦的广告图。自定义：模块参数「去掉首页金刚区」「金刚区保留」。
 #!author=Hey-sayiwanna
 #!homepage=https://github.com/Hey-sayiwanna/Surge-Modules

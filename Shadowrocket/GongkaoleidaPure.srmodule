@@ -1,5 +1,5 @@
 #!name=Hey公考雷达！
-# 本文件由 CI 自动转换，勿手动编辑 | 源: Hey-sayiwanna/Surge-Modules @ 29c6c7ca1b7f | 目标: Shadowrocket
+# 本文件由 CI 自动转换，勿手动编辑 | 源: Hey-sayiwanna/Surge-Modules @ 3a2db22e08e5 | 目标: Shadowrocket
 #!desc=v6：支持公考雷达 6.8.0.1。优化：修复无参数请求与接口小版本升级漏匹配，补充主域名直连提速，并清理超期旧脚本。
 #!author=Hey-sayiwanna
 #!homepage=https://github.com/Hey-sayiwanna/Surge-Modules
